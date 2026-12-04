@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* Le thème sombre est piloté par la classe .dark sur <html> (préférence utilisateur ou système) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --color-surface: #ffffff;
+  --color-brand-50: #eefaf3;
+  --color-brand-100: #d5f2e1;
+  --color-brand-200: #ade4c6;
+  --color-brand-300: #78cfa4;
+  --color-brand-400: #45b47f;
+  --color-brand-500: #259865;
+  --color-brand-600: #1f7d53;
+  --color-brand-700: #1b6345;
+  --color-brand-800: #194f39;
+  --color-brand-900: #164130;
+  --color-male-50: #eef6fd;
+  --color-male-200: #bcdcf5;
+  --color-male-500: #3b8fd6;
+  --color-female-50: #fdf0f5;
+  --color-female-200: #f5c3d7;
+  --color-female-500: #d6588b;
+  --color-canvas: #f6f5f2;
+  --color-canvas-dot: #e2dfd8;
+}
+
+/*
+ * Mode sombre : on redéfinit les nuances plutôt que d'annoter chaque composant.
+ * Les tons clairs (50–200) deviennent des fonds sombres, les tons foncés (600–900)
+ * deviennent des textes clairs ; les couleurs d'accent (500–600) restent identiques.
+ */
+.dark {
+  color-scheme: dark;
+  --color-surface: #211e1c;
+  --color-canvas: #171412;
+  --color-canvas-dot: #2c2826;
+
+  --color-stone-50: #171412;
+  --color-stone-100: #2c2826;
+  --color-stone-200: #3a3532;
+  --color-stone-300: #4d4743;
+  --color-stone-400: #8a827c;
+  --color-stone-500: #a39b94;
+  --color-stone-600: #c2bab3;
+  --color-stone-700: #d6cfc9;
+  --color-stone-800: #e8e3df;
+  --color-stone-900: #f3efec;
+
+  --color-brand-50: #14281e;
+  --color-brand-100: #1a3a2a;
+  --color-brand-200: #235139;
+  --color-brand-300: #2f7553;
+  --color-brand-700: #74d6a6;
+  --color-brand-800: #a3e6c4;
+  --color-brand-900: #c9f1dc;
+
+  --color-male-50: #17222f;
+  --color-male-200: #24405c;
+  --color-male-500: #6aaee8;
+  --color-female-50: #2e1922;
+  --color-female-200: #5a2a3f;
+  --color-female-500: #ec85ae;
+
+  --color-red-50: #3a1717;
+  --color-red-100: #4a1c1c;
+  --color-red-200: #6b2626;
+  --color-red-700: #fca5a5;
+  --color-amber-50: #33260f;
+  --color-amber-100: #4a3412;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+  --color-sky-50: #10283a;
+  --color-sky-100: #133248;
+  --color-sky-800: #bae6fd;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-stone-50 text-stone-800 antialiased;
+}
+
+.tree-canvas {
+  touch-action: none;
+  background-color: var(--color-canvas);
+  background-image: radial-gradient(var(--color-canvas-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Carte en mode sombre : tuiles assombries, bulles assorties au thème */
+.dark .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.85);
+}
+.dark .leaflet-container {
+  background: var(--color-canvas);
+}
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip,
+.dark .leaflet-bar a {
+  background: var(--color-surface);
+  color: var(--color-stone-800);
+  border-color: var(--color-stone-200);
+}
+.dark .leaflet-popup-content a {
+  color: var(--color-brand-700);
+}
+.dark .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+  color: var(--color-stone-500);
+}
+
+/* Impression : couleurs conservées, page blanche */
+@media print {
+  html, body, #root { height: auto; }
+  body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
