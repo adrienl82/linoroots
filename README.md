@@ -4,6 +4,12 @@ Application web **local-first** pour créer et explorer des arbres généalogiqu
 
 Les données restent **dans le navigateur** (IndexedDB) : pas de compte, pas de serveur, et ça fonctionne hors ligne. L'échange avec les autres logiciels passe par le **GEDCOM**, la sauvegarde complète (photos comprises) par un fichier JSON.
 
+![Vue arbre sur l'arbre de démonstration](docs/screenshots/arbre.jpg)
+
+<p align="center"><img src="docs/screenshots/profil.png" alt="Fiche d'une personne : chronologie, parents, conjoints et enfants" width="700"></p>
+
+<p align="center"><em>Arbre de démonstration fictif (famille Lemoine) : vue arbre et fiche d'une personne.</em></p>
+
 ## Démarrer
 
 **Le plus simple (Windows)** : double-cliquer sur `Linoroots.cmd`. Il installe et compile si besoin, puis ouvre l’application sur http://localhost:5173. Depuis le navigateur (Chrome ou Edge), l’icône « Installer » de la barre d’adresse en fait une application avec sa propre fenêtre, utilisable hors ligne.
